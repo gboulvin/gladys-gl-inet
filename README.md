@@ -1,6 +1,6 @@
 # GL.iNet
 
-Routeurs de voyage GL.iNet
+Monitor and control your GL.iNet travel routers locally (client count, temperature, memory, Wi-Fi switches, scene triggers and actions).
 
 _Intégration GL.iNet pour Gladys Assistant._
 

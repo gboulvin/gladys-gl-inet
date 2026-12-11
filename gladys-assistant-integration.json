@@ -3,177 +3,437 @@
   "type": "device",
   "name": "GL.iNet",
   "description": {
-    "en": "Routeurs de voyage GL.iNet",
-    "fr": "Intégration GL.iNet pour Gladys Assistant.",
-    "de": "GL.iNet-Integration für Gladys Assistant.",
-    "es": "Integración de GL.iNet para Gladys Assistant."
+    "en": "Monitor and control your GL.iNet travel routers locally",
+    "fr": "Surveillez et pilotez vos routeurs de voyage GL.iNet en local",
+    "de": "GL.iNet-Reiserouter lokal überwachen und steuern",
+    "es": "Supervisa y controla tus routers de viaje GL.iNet en local"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-gl-inet:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-gl-inet/main/cover.png",
   "categories": ["network"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the address of your GL.iNet router on your home network and its admin password (the one of the router web interface). Everything stays on your local network.",
+        "fr": "Saisissez l'adresse de votre routeur GL.iNet sur votre réseau local et son mot de passe d'administration (celui de l'interface web du routeur). Tout reste sur votre réseau local.",
+        "de": "Geben Sie die Adresse Ihres GL.iNet-Routers im Heimnetz und sein Admin-Passwort ein (das der Weboberfläche des Routers). Alles bleibt in Ihrem lokalen Netzwerk.",
+        "es": "Introduzca la dirección de su router GL.iNet en su red local y su contraseña de administrador (la de la interfaz web del router). Todo permanece en su red local."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://docs.gl-inet.com/router/en/4/",
+          "label": {
+            "en": "GL.iNet documentation",
+            "fr": "Documentation GL.iNet",
+            "de": "GL.iNet-Dokumentation",
+            "es": "Documentación de GL.iNet"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "key": "host",
+      "type": "string",
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "label": {
+        "en": "Router address",
+        "fr": "Adresse du routeur",
+        "de": "Router-Adresse",
+        "es": "Dirección del router"
+      },
+      "description": {
+        "en": "IP address or name of the router on your network.",
+        "fr": "Adresse IP ou nom du routeur sur votre réseau.",
+        "de": "IP-Adresse oder Name des Routers in Ihrem Netzwerk.",
+        "es": "Dirección IP o nombre del router en su red."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.8.1",
+        "fr": "ex. 192.168.8.1",
+        "de": "z. B. 192.168.8.1",
+        "es": "p. ej. 192.168.8.1"
+      }
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "username",
+      "type": "string",
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": "root",
+      "label": {
+        "en": "Username",
+        "fr": "Nom d'utilisateur",
+        "de": "Benutzername",
+        "es": "Usuario"
+      },
+      "description": {
+        "en": "Admin user of the router (root on GL.iNet firmware).",
+        "fr": "Utilisateur administrateur du routeur (root sur le firmware GL.iNet).",
+        "de": "Admin-Benutzer des Routers (root bei der GL.iNet-Firmware).",
+        "es": "Usuario administrador del router (root en el firmware de GL.iNet)."
+      },
+      "placeholder": {
+        "en": "root",
+        "fr": "root",
+        "de": "root",
+        "es": "root"
+      }
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "en": "Admin password",
+        "fr": "Mot de passe d'administration",
+        "de": "Admin-Passwort",
+        "es": "Contraseña de administrador"
+      }
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
-      },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
-      "max": 3600
+      "max": 3600,
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
+      "description": {
+        "en": "How often the router is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du routeur, en secondes (une minute minimum).",
+        "de": "Wie oft der Router ausgelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Con qué frecuencia se lee el router, en segundos (mínimo un minuto)."
+      }
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "client_connected",
+      "label": {
+        "en": "Client connected",
+        "fr": "Client connecté",
+        "de": "Client verbunden",
+        "es": "Cliente conectado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A device joined the router network.",
+        "fr": "Un appareil a rejoint le réseau du routeur.",
+        "de": "Ein Gerät ist dem Netzwerk des Routers beigetreten.",
+        "es": "Un dispositivo se unió a la red del router."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Router",
+            "fr": "Routeur",
+            "de": "Router",
+            "es": "Router"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "key": "mac",
+          "type": "string",
+          "label": {
+            "en": "Client MAC address (lowercase)",
+            "fr": "Adresse MAC du client (minuscules)",
+            "de": "MAC-Adresse des Clients (Kleinbuchstaben)",
+            "es": "Dirección MAC del cliente (minúsculas)"
+          },
+          "placeholder": {
+            "en": "e.g. aa:bb:cc:dd:ee:ff",
+            "fr": "ex. aa:bb:cc:dd:ee:ff",
+            "de": "z. B. aa:bb:cc:dd:ee:ff",
+            "es": "p. ej. aa:bb:cc:dd:ee:ff"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Client name",
+            "fr": "Nom du client",
+            "de": "Client-Name",
+            "es": "Nombre del cliente"
+          }
+        },
+        {
+          "key": "mac",
+          "type": "string",
+          "label": {
+            "en": "MAC address",
+            "fr": "Adresse MAC",
+            "de": "MAC-Adresse",
+            "es": "Dirección MAC"
+          }
+        },
+        {
+          "key": "ip",
+          "type": "string",
+          "label": {
+            "en": "IP address",
+            "fr": "Adresse IP",
+            "de": "IP-Adresse",
+            "es": "Dirección IP"
+          }
+        }
+      ]
+    },
+    {
+      "key": "client_disconnected",
+      "label": {
+        "en": "Client disconnected",
+        "fr": "Client déconnecté",
+        "de": "Client getrennt",
+        "es": "Cliente desconectado"
+      },
+      "description": {
+        "en": "A device left the router network.",
+        "fr": "Un appareil a quitté le réseau du routeur.",
+        "de": "Ein Gerät hat das Netzwerk des Routers verlassen.",
+        "es": "Un dispositivo salió de la red del router."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Router",
+            "fr": "Routeur",
+            "de": "Router",
+            "es": "Router"
+          }
+        },
+        {
+          "key": "mac",
+          "type": "string",
+          "label": {
+            "en": "Client MAC address (lowercase)",
+            "fr": "Adresse MAC du client (minuscules)",
+            "de": "MAC-Adresse des Clients (Kleinbuchstaben)",
+            "es": "Dirección MAC del cliente (minúsculas)"
+          },
+          "placeholder": {
+            "en": "e.g. aa:bb:cc:dd:ee:ff",
+            "fr": "ex. aa:bb:cc:dd:ee:ff",
+            "de": "z. B. aa:bb:cc:dd:ee:ff",
+            "es": "p. ej. aa:bb:cc:dd:ee:ff"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Client name",
+            "fr": "Nom du client",
+            "de": "Client-Name",
+            "es": "Nombre del cliente"
+          }
+        },
+        {
+          "key": "mac",
+          "type": "string",
+          "label": {
+            "en": "MAC address",
+            "fr": "Adresse MAC",
+            "de": "MAC-Adresse",
+            "es": "Dirección MAC"
+          }
+        },
+        {
+          "key": "ip",
+          "type": "string",
+          "label": {
+            "en": "IP address",
+            "fr": "Adresse IP",
+            "de": "IP-Adresse",
+            "es": "Dirección IP"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh",
+      "label": {
+        "en": "Refresh the router",
+        "fr": "Rafraîchir le routeur",
+        "de": "Router aktualisieren",
+        "es": "Actualizar el router"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the router now.",
+        "fr": "Lit le routeur maintenant.",
+        "de": "Liest den Router jetzt aus.",
+        "es": "Lee el router ahora."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "clients",
+          "type": "number",
+          "label": {
+            "en": "Connected clients",
+            "fr": "Clients connectés",
+            "de": "Verbundene Clients",
+            "es": "Clientes conectados"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_wifi",
+      "label": {
+        "en": "Turn a Wi-Fi band on or off",
+        "fr": "Activer ou couper une bande Wi-Fi",
+        "de": "WLAN-Band ein- oder ausschalten",
+        "es": "Activar o apagar una banda Wi-Fi"
+      },
+      "description": {
+        "en": "Switch the 2.4 GHz or 5 GHz Wi-Fi of the router.",
+        "fr": "Active ou coupe le Wi-Fi 2,4 GHz ou 5 GHz du routeur.",
+        "de": "Schaltet das 2,4-GHz- oder 5-GHz-WLAN des Routers.",
+        "es": "Activa o apaga el Wi-Fi de 2,4 GHz o 5 GHz del router."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
+          "key": "band",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "required": true,
+          "label": {
+            "en": "Band",
+            "fr": "Bande",
+            "de": "Band",
+            "es": "Banda"
+          },
+          "options": [
+            {
+              "value": "2g",
+              "label": {
+                "en": "2.4 GHz",
+                "fr": "2,4 GHz",
+                "de": "2,4 GHz",
+                "es": "2,4 GHz"
+              }
+            },
+            {
+              "value": "5g",
+              "label": {
+                "en": "5 GHz",
+                "fr": "5 GHz",
+                "de": "5 GHz",
+                "es": "5 GHz"
+              }
+            }
+          ]
+        },
+        {
+          "key": "enabled",
+          "type": "boolean",
+          "default": true,
+          "label": {
+            "en": "Turned on",
+            "fr": "Activé",
+            "de": "Eingeschaltet",
+            "es": "Activado"
+          }
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "enabled",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Wi-Fi turned on",
+            "fr": "Wi-Fi activé",
+            "de": "WLAN eingeschaltet",
+            "es": "Wi-Fi activado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "reboot",
+      "label": {
+        "en": "Reboot the router",
+        "fr": "Redémarrer le routeur",
+        "de": "Router neu starten",
+        "es": "Reiniciar el router"
+      },
+      "description": {
+        "en": "Restart the router (the network drops for a minute).",
+        "fr": "Redémarre le routeur (le réseau coupe environ une minute).",
+        "de": "Startet den Router neu (das Netz fällt kurz aus).",
+        "es": "Reinicia el router (la red se corta un minuto)."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "rebooted",
+          "type": "boolean",
+          "label": {
+            "en": "Reboot requested",
+            "fr": "Redémarrage demandé",
+            "de": "Neustart angefordert",
+            "es": "Reinicio solicitado"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "router_status",
+      "label": {
+        "en": "Router status",
+        "fr": "État du routeur",
+        "de": "Router-Status",
+        "es": "Estado del router"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Clients, memory, temperature, connection and Wi-Fi of the router.",
+        "fr": "Clients, mémoire, température, connexion et Wi-Fi du routeur.",
+        "de": "Clients, Speicher, Temperatur, Verbindung und WLAN des Routers.",
+        "es": "Clientes, memoria, temperatura, conexión y Wi-Fi del router."
+      },
+      "icon": "wifi",
+      "action_timeout_seconds": 30
     }
   ]
 }
