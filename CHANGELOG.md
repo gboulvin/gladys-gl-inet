@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-11
+
 ### Added
 
 - GL.iNet router support over the local network (firmware 4.x JSON-RPC API, no cloud): connected clients, CPU temperature, memory usage, uptime and 2.4 GHz / 5 GHz Wi-Fi switches.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The demo code of the template (weather station, light, plug, switch, motion sensor, camera, Open-Meteo driver) with its manifest entries, tests and documentation.
 
-[Unreleased]: https://github.com/gboulvin/gladys-gl-inet/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-gl-inet/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-gl-inet/releases/tag/v1.1.0
