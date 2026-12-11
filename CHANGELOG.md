@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the GL.iNet integration, created from the Gladys JavaScript template.
+- GL.iNet router support over the local network (firmware 4.x JSON-RPC API, no cloud): connected clients, CPU temperature, memory usage, uptime and 2.4 GHz / 5 GHz Wi-Fi switches.
+- Scene triggers `client_connected` and `client_disconnected`, scene actions `refresh`, `set_wifi` and `reboot`, and the `router_status` dashboard widget.
+- Configuration: router address, user, admin password and refresh interval, with a "Test the connection" button.
+- Manifest texts and documentation in English, French, German and Spanish, real catalog descriptions, a dedicated cover image.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
+
+### Removed
+
+- The demo code of the template (weather station, light, plug, switch, motion sensor, camera, Open-Meteo driver) with its manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-gl-inet/commits/main
